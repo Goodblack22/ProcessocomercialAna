@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Processo Comercial — Mentoria para Empresários</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F7F5EF;
+    --paper-dim:#EFEBE1;
+    --ink:#1B1F27;
+    --slate:#5B6270;
+    --line:#DCD5C4;
+    --gold:#A9762F;
+    --gold-soft:#F1E3C9;
+    --teal:#3E7C74;
+    --teal-soft:#DCEAE7;
+    --wine:#8B3A3A;
+    --wine-soft:#F0DEDC;
+    --ink-soft: rgba(27,31,39,0.06);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:64px 32px 120px;}
+
+  /* HERO */
+  .hero{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+    padding-bottom:48px;
+    border-bottom:1px solid var(--line);
+    margin-bottom:56px;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--gold);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px;height:1px;background:var(--gold);
+    display:inline-block;
+  }
+  h1{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:clamp(32px,4.4vw,54px);
+    line-height:1.08;
+    margin:0;
+    max-width:16ch;
+  }
+  .hero p{
+    font-size:16.5px;
+    line-height:1.6;
+    color:var(--slate);
+    max-width:660px;
+    margin:0;
+  }
+  .legend{
+    display:flex;
+    gap:28px;
+    flex-wrap:wrap;
+    margin-top:8px;
+  }
+  .legend-item{
+    display:flex;align-items:center;gap:9px;
+    font-size:14px;
+    cursor:default;
+    padding:6px 4px;
+    border-radius:6px;
+    transition:background .18s ease;
+  }
+  .legend-item:hover{background:var(--ink-soft);}
+  .dot{width:10px;height:10px;border-radius:50%;flex:none;}
+  .legend-name{font-weight:600;}
+  .legend-role{color:var(--slate);}
+
+  /* STREAM */
+  .stream{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+
+  .stage{
+    position:relative;
+    z-index:1;
+    width:100%;
+    max-width:680px;
+    display:flex;
+    justify-content:center;
+    margin-bottom:6px;
+  }
+  .card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:26px 28px;
+    width:100%;
+    box-shadow:0 1px 2px rgba(27,31,39,0.03);
+    position:relative;
+  }
+  .card::before{
+    content:"";
+    position:absolute;
+    left:0;top:18px;bottom:18px;
+    width:4px;
+    border-radius:4px;
+    background:var(--accent,var(--gold));
+  }
+  .card-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:8px;
+  }
+  .card-num{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    color:var(--slate);
+    letter-spacing:.06em;
+  }
+  .card h3{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:20px;
+    margin:2px 0 6px;
+  }
+  .card p{
+    font-size:14.5px;
+    line-height:1.55;
+    color:var(--slate);
+    margin:0;
+  }
+  .tag-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+  .tag{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px;
+    letter-spacing:.04em;
+    padding:4px 10px;
+    border-radius:100px;
+    background:var(--accent-soft,var(--gold-soft));
+    color:var(--accent-dark,var(--gold));
+    font-weight:500;
+  }
+  .tag::before{
+    content:"";
+    width:6px;height:6px;border-radius:50%;
+    background:currentColor;
+  }
+  .sla{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px;
+    letter-spacing:.02em;
+    padding:4px 10px;
+    border-radius:100px;
+    background:var(--paper-dim);
+    color:var(--slate);
+    border:1px solid var(--line);
+  }
+
+  /* DETAILS / EXPANDABLE */
+  details{margin-top:16px;border-top:1px solid var(--line);padding-top:12px;}
+  summary{
+    cursor:pointer;
+    list-style:none;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:.04em;
+    color:var(--ink);
+    font-weight:500;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    user-select:none;
+  }
+  summary::-webkit-details-marker{display:none;}
+  summary::before{
+    content:"+";
+    display:inline-flex;
+    align-items:center;justify-content:center;
+    width:16px;height:16px;
+    border-radius:4px;
+    background:var(--ink-soft);
+    font-size:13px;
+    line-height:1;
+    flex:none;
+  }
+  details[open] summary::before{content:"–";}
+  .detail-body{padding-top:14px;}
+  .detail-block{margin-bottom:14px;}
+  .detail-block:last-child{margin-bottom:0;}
+  .detail-label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--slate);
+    margin-bottom:6px;
+    display:block;
+  }
+  .checklist{list-style:none;margin:0;padding:0;}
+  .checklist li{
+    font-size:13.5px;
+    line-height:1.5;
+    color:var(--ink);
+    padding-left:20px;
+    position:relative;
+    margin-bottom:6px;
+  }
+  .checklist.yes li::before{
+    content:"✓";
+    position:absolute;left:0;top:0;
+    color:var(--teal);
+    font-weight:700;
+  }
+  .checklist.no li::before{
+    content:"✕";
+    position:absolute;left:0;top:0;
+    color:var(--wine);
+    font-weight:700;
+  }
+  .steps{list-style:none;margin:0;padding:0;counter-reset:step;}
+  .steps li{
+    font-size:13.5px;
+    line-height:1.55;
+    color:var(--ink);
+    padding-left:26px;
+    position:relative;
+    margin-bottom:9px;
+    counter-increment:step;
+  }
+  .steps li::before{
+    content:counter(step);
+    position:absolute;left:0;top:0;
+    width:17px;height:17px;
+    border-radius:50%;
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;
+    display:flex;align-items:center;justify-content:center;
+  }
+
+  .connector{
+    width:2px;height:34px;
+    background:repeating-linear-gradient(to bottom, var(--line) 0 4px, transparent 4px 9px);
+    position:relative;z-index:1;
+  }
+
+  /* NOTE cards */
+  .note{
+    max-width:680px;width:100%;
+    background:var(--paper-dim);
+    border:1px dashed var(--line);
+    border-radius:14px;
+    padding:18px 24px;
+    margin:14px 0 18px;
+    font-size:13.5px;
+    color:var(--slate);
+    line-height:1.6;
+    position:relative;
+    z-index:1;
+  }
+  .note b{color:var(--ink);}
+
+  /* BRANCH POINT + CRITERIA TABLE */
+  .branch-label{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:15px;
+    color:var(--ink);
+    background:var(--paper);
+    padding:10px 22px;
+    border:1px solid var(--line);
+    border-radius:100px;
+    margin:8px 0 26px;
+    position:relative;z-index:1;
+  }
+
+  .criteria{
+    width:100%;max-width:900px;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:8px;
+    margin-bottom:36px;
+    position:relative;z-index:1;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+  }
+  .criteria-col{padding:20px 22px;}
+  .criteria-col.a{border-right:1px dashed var(--line);}
+  .criteria-col h4{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+    margin:0 0 12px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .criteria-col.a h4{color:var(--gold);}
+  .criteria-col.b h4{color:var(--wine);}
+  .criteria-col ul{list-style:none;margin:0;padding:0;}
+  .criteria-col li{
+    font-size:13.5px;line-height:1.5;
+    padding-left:16px;position:relative;
+    margin-bottom:8px;color:var(--ink);
+  }
+  .criteria-col li::before{
+    content:"—";position:absolute;left:0;color:var(--slate);
+  }
+
+  .fork{
+    display:flex;
+    gap:36px;
+    width:100%;
+    max-width:1080px;
+    justify-content:center;
+    align-items:flex-start;
+    position:relative;
+    z-index:1;
+    flex-wrap:wrap;
+  }
+  .lane{
+    flex:1 1 460px;
+    max-width:520px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+  .lane-title{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--slate);
+    margin-bottom:18px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .lane-title .n{
+    color:#fff;
+    background:var(--ink);
+    width:20px;height:20px;
+    border-radius:50%;
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:11px;
+  }
+  .lane .card{margin-bottom:22px;}
+  .lane .connector{margin-bottom:22px;}
+
+  /* OBJECTION BOX */
+  .objection{
+    max-width:680px;width:100%;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:22px 26px;
+    margin:8px 0 32px;
+    position:relative;z-index:1;
+  }
+  .objection::before{
+    content:"";
+    position:absolute;left:0;top:18px;bottom:18px;
+    width:4px;border-radius:4px;background:var(--slate);
+  }
+  .objection h4{
+    font-family:'Fraunces',serif;font-weight:600;font-size:17px;
+    margin:0 0 10px;
+  }
+
+  /* CONVERGE */
+  .converge-connector{
+    width:2px;height:44px;
+    background:repeating-linear-gradient(to bottom, var(--line) 0 4px, transparent 4px 9px);
+    position:relative;z-index:1;
+  }
+  .final-card{
+    background:var(--ink);
+    color:var(--paper);
+    border-radius:14px;
+    padding:30px 34px;
+    max-width:680px;
+    width:100%;
+    text-align:center;
+    position:relative;z-index:1;
+  }
+  .final-card h3{
+    font-family:'Fraunces',serif;
+    font-size:22px;
+    font-weight:600;
+    margin:0 0 8px;
+  }
+  .final-card p{
+    color:#C9CBD3;
+    font-size:14px;
+    margin:0;
+    line-height:1.55;
+  }
+
+  footer{
+    max-width:680px;margin:64px auto 0;
+    text-align:center;
+    font-size:12.5px;
+    color:var(--slate);
+    font-family:'IBM Plex Mono',monospace;
+  }
+
+  @media (max-width:820px){
+    .criteria{grid-template-columns:1fr;}
+    .criteria-col.a{border-right:none;border-bottom:1px dashed var(--line);}
+  }
+  @media (max-width:720px){
+    .wrap{padding:40px 18px 80px;}
+    .fork{gap:22px;}
+    .card{padding:20px 20px 20px 24px;}
+  }  /* QUALIFICATION MATRIX */
+  .qual-matrix{
+    width:100%;max-width:680px;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:6px;
+    margin:4px 0 22px;
+    position:relative;z-index:1;
+  }
+  .qual-row{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    padding:14px 18px;
+    border-bottom:1px dashed var(--line);
+  }
+  .qual-row:last-child{border-bottom:none;}
+  .qual-cond{
+    flex:0 0 auto;
+    display:flex;
+    gap:6px;
+    flex-wrap:wrap;
+    min-width:200px;
+  }
+  .pill{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    padding:3px 9px;
+    border-radius:100px;
+    font-weight:500;
+    white-space:nowrap;
+  }
+  .pill.on{background:var(--teal-soft);color:var(--teal);}
+  .pill.off{background:var(--wine-soft);color:var(--wine);}
+  .qual-arrow{color:var(--slate);font-size:14px;flex:0 0 auto;}
+  .qual-outcome{font-size:13.5px;color:var(--ink);line-height:1.4;}
+  .qual-outcome b{font-weight:600;}
+
+  /* ALT PATH (downsell) */
+  .altpath{
+    max-width:680px;width:100%;
+    background:var(--paper-dim);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:22px 26px;
+    margin:0 0 22px;
+    position:relative;z-index:1;
+  }
+  .altpath::before{
+    content:"";
+    position:absolute;left:0;top:18px;bottom:18px;
+    width:4px;border-radius:4px;background:var(--slate);
+  }
+  .altpath-label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--slate);margin-bottom:8px;display:block;
+  }
+  .altpath h3{
+    font-family:'Fraunces',serif;font-weight:600;font-size:19px;margin:0 0 6px;
+  }
+  .altpath p{font-size:14px;color:var(--slate);line-height:1.55;margin:0;}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="eyebrow">Processo Comercial · Mentoria para Empresários</div>
+    <h1>Da confiança ao fechamento</h1>
+    <p>Fluxo comercial completo para leads de alto escalão. Como a decisão de compra passa por relacionamento antes de passar por oferta, o processo é desenhado para construir confiança antes de qualquer venda — e se divide em dois caminhos de fechamento a partir do ponto de qualificação. Toque em "detalhes" em cada etapa pra ver critérios, scripts e prazos.</p>
+    <div class="legend">
+      <div class="legend-item"><span class="dot" style="background:var(--gold)"></span><span class="legend-name">Arthur</span><span class="legend-role">&nbsp;— qualificação &amp; venda direta</span></div>
+      <div class="legend-item"><span class="dot" style="background:var(--teal)"></span><span class="legend-name">Andreia</span><span class="legend-role">&nbsp;— agendamento com a expert</span></div>
+      <div class="legend-item"><span class="dot" style="background:var(--wine)"></span><span class="legend-name">Ana</span><span class="legend-role">&nbsp;— expert, fechamento</span></div>
+    </div>
+  </div>
+
+  <div class="stream">
+
+    <!-- 00 ORIGEM -->
+    <div class="stage" style="max-width:900px;">
+      <div style="width:100%;">
+        <div style="text-align:center;margin-bottom:18px;">
+          <span class="card-num">00</span>
+          <h3 style="font-family:'Fraunces',serif;font-weight:600;font-size:20px;margin:4px 0 0;">Origem do Lead — duas fontes hoje</h3>
+        </div>
+        <div class="fork" style="gap:24px;max-width:900px;">
+          <div class="lane" style="max-width:420px;">
+            <div class="card" style="--accent:var(--teal);width:100%;">
+              <div class="card-head"><span class="card-num">00A</span></div>
+              <h3>Planilha de Leads</h3>
+              <p>Base própria — leads já qualificados anteriormente, muitos já com algum contato prévio com a Agência ou com o Arthur.</p>
+              <div class="tag-row">
+                <span class="tag" style="--accent-soft:var(--teal-soft); --accent-dark:var(--teal);">mais quente</span>
+              </div>
+              <details>
+                <summary>Impacto no funil</summary>
+                <div class="detail-body">
+                  <p style="font-size:13.5px;color:var(--ink);line-height:1.55;margin:0;">Como já existe algum contato prévio, a etapa de Construção de Relacionamento (02) tende a ser <b>mais curta</b> — menos toques até o lead confiar o suficiente pra avançar.</p>
+                </div>
+              </details>
+            </div>
+          </div>
+          <div class="lane" style="max-width:420px;">
+            <div class="card" style="--accent:var(--wine);width:100%;">
+              <div class="card-head"><span class="card-num">00B</span></div>
+              <h3>LinkedIn da Ana</h3>
+              <p>O próprio LinkedIn indica o perfil da Ana pra esses leads, que se interessam e chegam — mas nunca tiveram nenhum contato com ela ou com a Agência antes.</p>
+              <div class="tag-row">
+                <span class="tag" style="--accent-soft:var(--wine-soft); --accent-dark:var(--wine);">mais frio</span>
+              </div>
+              <details>
+                <summary>Impacto no funil</summary>
+                <div class="detail-body">
+                  <p style="font-size:13.5px;color:var(--ink);line-height:1.55;margin:0;">Sem relação prévia nenhuma, a etapa de Construção de Relacionamento (02) precisa ser <b>mais longa e mais cuidadosa</b> — o interesse existe, mas a confiança ainda está inteiramente por construir.</p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="connector"></div>
+
+    <!-- 01 QUALIFICAÇÃO -->
+    <div class="stage">
+      <div class="card" style="--accent:var(--gold);">
+        <div class="card-head"><span class="card-num">01</span></div>
+        <h3>Qualificação Inicial</h3>
+        <p>Levantamento de perfil: cargo, dor específica e, principalmente, dois eixos que definem o caminho — se o lead <b>tem caixa</b> pra investir e se está no <b>momento certo</b> pra isso. O momento pesa mais que o caixa nessa decisão.</p>
+        <div class="tag-row">
+          <span class="tag" style="--accent-soft:var(--gold-soft); --accent-dark:var(--gold);">Arthur</span>
+          <span class="sla">⏱ 1º contato em até 2h úteis</span>
+        </div>
+        <details>
+          <summary>Critérios de qualificação</summary>
+          <div class="detail-body">
+            <div class="detail-block">
+              <span class="detail-label">Qualifica (segue no funil)</span>
+              <ul class="checklist yes">
+                <li>É dono, sócio ou C-level com poder de decisão</li>
+                <li>Empresa com faturamento e estrutura compatíveis com o investimento</li>
+                <li>Dor clara ligada a posicionamento, autoridade ou geração de negócio via LinkedIn</li>
+                <li>Demonstra abertura real pra uma conversa (respondeu, perguntou algo, engajou)</li>
+              </ul>
+            </div>
+            <div class="detail-block">
+              <span class="detail-label">Desqualifica (não avança)</span>
+              <ul class="checklist no">
+                <li>Cargo operacional sem poder de decisão sobre investimento</li>
+                <li>Sem orçamento ou empresa muito no início pra esse ticket</li>
+                <li>Curiosidade genérica, sem dor de negócio associada</li>
+                <li>Sinais de ser concorrente ou pesquisa de mercado</li>
+              </ul>
+            </div>
+            <div class="detail-block">
+              <span class="detail-label">Perguntas-chave da qualificação</span>
+              <ul class="steps">
+                <li>Qual seu cargo e há quanto tempo a empresa está no mercado?</li>
+                <li>Hoje, o que mais te incomoda em relação ao seu posicionamento/geração de autoridade?</li>
+                <li>Já investiu em mentoria ou consultoria antes? Como foi?</li>
+                <li>Se encontrássemos o caminho certo, você teria estrutura pra decidir em breve?</li>
+              </ul>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+    <div class="connector"></div>
+
+    <div class="qual-matrix">
+      <div class="qual-row">
+        <div class="qual-cond"><span class="pill on">momento certo</span><span class="pill on">tem caixa</span></div>
+        <span class="qual-arrow">→</span>
+        <div class="qual-outcome"><b>Segue no funil de mentoria</b> — vai pra Construção de Relacionamento (02)</div>
+      </div>
+      <div class="qual-row">
+        <div class="qual-cond"><span class="pill off">momento errado</span><span class="pill on">tem caixa</span></div>
+        <span class="qual-arrow">→</span>
+        <div class="qual-outcome"><b>Downsell</b> — oferece Sessão Estratégica Pontual</div>
+      </div>
+      <div class="qual-row">
+        <div class="qual-cond"><span class="pill off">sem caixa</span></div>
+        <span class="qual-arrow">→</span>
+        <div class="qual-outcome"><b>Não qualifica</b> — sai do funil por ora (na prática, quem não tem caixa também nunca está no momento certo)</div>
+      </div>
+    </div>
+
+    <div class="altpath">
+      <span class="altpath-label">Caminho alternativo · não segue pra relacionamento/A/B</span>
+      <h3>Downsell — Sessão Estratégica Pontual</h3>
+      <p>Quando o lead tem caixa mas não está no momento de assumir uma mentoria (processo mais longo, com mais comprometimento), oferece-se uma sessão estratégica avulsa. Gera receita imediata e mantém a relação viva pra uma futura entrada na mentoria quando o momento mudar. Conduzida por Arthur, com follow-up leve (baixa frequência) depois, de olho em uma mudança de momento.</p>
+      <div class="tag-row" style="margin-top:14px;">
+        <span class="tag" style="--accent-soft:var(--gold-soft); --accent-dark:var(--gold);">Arthur</span>
+      </div>
+    </div>
+
+    <!-- 02 RELACIONAMENTO -->
+    <div class="stage">
+      <div class="card" style="--accent:var(--gold);">
+        <div class="card-head"><span class="card-num">02</span></div>
+        <h3>Construção de Relacionamento</h3>
+        <p>Sequência de contatos de valor — conteúdo relevante, ligação de diagnóstico, follow-up humanizado — até o lead confiar o suficiente pra falar de negócio. Aqui não se vende: se constrói terreno.</p>
+        <div class="tag-row">
+          <span class="tag" style="--accent-soft:var(--gold-soft); --accent-dark:var(--gold);">Arthur</span>
+          <span class="sla">⏱ ciclo de 3 a 10 dias</span>
+        </div>
+        <details>
+          <summary>Canais, toques e gatilhos de avanço</summary>
+          <div class="detail-body">
+            <div class="detail-block">
+              <span class="detail-label">Canais usados</span>
+              <ul class="checklist yes">
+                <li>WhatsApp — canal principal de conversa</li>
+                <li>LinkedIn — curtidas/comentários genuínos nos posts do lead, reforçando presença</li>
+                <li>Ligação — usada no toque 3, para diagnóstico, nunca para pitch</li>
+              </ul>
+            </div>
+            <div class="detail-block">
+              <span class="detail-label">Sequência de toques sugerida</span>
+              <ul class="steps">
+                <li>Boas-vindas + pergunta aberta sobre o contexto atual do negócio</li>
+                <li>Conteúdo ou insight relevante para a dor identificada (sem pitch)</li>
+                <li>Ligação de diagnóstico — entender a fundo o momento da empresa</li>
+                <li>Compartilhar um case ou resultado parecido com o perfil do lead</li>
+                <li>Convite direto para a reunião comercial</li>
+              </ul>
+            </div>
+            <div class="detail-block">
+              <span class="detail-label">Gatilhos de avanço (sinal verde)</span>
+              <ul class="checklist yes">
+                <li>Lead responde de forma aberta e detalhada, não só monossílabos</li>
+                <li>Compartilha informações internas da empresa sem ser perguntado</li>
+                <li>Pergunta espontaneamente "como funciona" ou "quanto custa"</li>
+              </ul>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <div class="note">
+      <b>Por que essa etapa é mais longa aqui:</b> leads de alto cargo não respondem a script de venda tradicional. A confiança precisa ser conquistada antes da oferta — o ritmo dessa etapa varia por lead, e isso é esperado.
+    </div>
+
+    <div class="connector"></div>
+    <div class="branch-label">ponto de decisão — qual caminho o lead segue</div>
+
+    <div class="criteria">
+      <div class="criteria-col a">
+        <h4><span class="dot" style="background:var(--gold);display:inline-block;"></span>Rota A · Venda Direta</h4>
+        <ul>
+          <li>Lead não tem relacionamento prévio com a Ana</li>
+          <li>A dor do lead é bem resolvida pela mentoria no formato padrão</li>
+          <li>Arthur já tem repertório suficiente pra conduzir sozinho com segurança</li>
+          <li>Agenda da Ana está cheia no momento</li>
+        </ul>
+      </div>
+      <div class="criteria-col b">
+        <h4><span class="dot" style="background:var(--wine);display:inline-block;"></span>Rota B · Expert Fecha</h4>
+        <ul>
+          <li>Lead já tem algum nível de relacionamento ou referência com a Ana (já a segue, já viu conteúdo dela, foi indicado por ela)</li>
+          <li>Arthur identifica que o direcionamento que o lead precisa só a Ana consegue entregar</li>
+          <li>A autoridade da Ana é o que destrava a decisão, mais do que preço ou formato</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="fork">
+      <!-- ROTA A -->
+      <div class="lane">
+        <div class="lane-title"><span class="n">A</span> Venda Direta</div>
+
+        <div class="card" style="--accent:var(--gold);">
+          <div class="card-head"><span class="card-num">A1</span></div>
+          <h3>Agendamento da Reunião</h3>
+          <p>Arthur marca a conversa comercial diretamente com o lead já aquecido.</p>
+          <div class="tag-row">
+            <span class="tag" style="--accent-soft:var(--gold-soft); --accent-dark:var(--gold);">Arthur</span>
+            <span class="sla">⏱ até 24h após sinal de interesse</span>
+          </div>
+        </div>
+        <div class="connector"></div>
+
+        <div class="card" style="--accent:var(--gold);">
+          <div class="card-head"><span class="card-num">A2</span></div>
+          <h3>Reunião de Diagnóstico &amp; Proposta</h3>
+          <p>Aprofunda a dor, valida o momento do negócio e apresenta a mentoria como caminho.</p>
+          <div class="tag-row">
+            <span class="tag" style="--accent-soft:var(--gold-soft); --accent-dark:var(--gold);">Arthur</span>
+          </div>
+          <details>
+            <summary>Estrutura da reunião</summary>
+            <div class="detail-body">
+              <ul class="steps">
+                <li>Abertura e rapport — reforçar o relacionamento já construído</li>
+                <li>Diagnóstico aprofundado da dor e do momento do negócio</li>
+                <li>Apresentação da mentoria conectada diretamente à dor levantada</li>
+                <li>Tratamento de objeções (ver caixa de objeções abaixo)</li>
+                <li>Fechamento ou definição clara do próximo passo</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+        <div class="connector"></div>
+
+        <div class="card" style="--accent:var(--gold);">
+          <div class="card-head"><span class="card-num">A3</span></div>
+          <h3>Fechamento</h3>
+          <p>Condução da objeção, condições e assinatura — tudo com o próprio Arthur.</p>
+          <div class="tag-row">
+            <span class="tag" style="--accent-soft:var(--gold-soft); --accent-dark:var(--gold);">Arthur</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROTA B -->
+      <div class="lane">
+        <div class="lane-title"><span class="n">B</span> Encaminhamento para Expert</div>
+
+        <div class="card" style="--accent:var(--gold);">
+          <div class="card-head"><span class="card-num">B1</span></div>
+          <h3>Handoff Qualificado</h3>
+          <p>Arthur repassa o contexto completo do lead — perfil, dores, histórico da conversa e o nível de relacionamento com a Ana — para preparar a reunião conjunta de fechamento.</p>
+          <div class="tag-row">
+            <span class="tag" style="--accent-soft:var(--gold-soft); --accent-dark:var(--gold);">Arthur</span>
+          </div>
+          <details>
+            <summary>O que vai no handoff</summary>
+            <div class="detail-body">
+              <ul class="checklist yes">
+                <li>Perfil completo: cargo, empresa, porte, momento de negócio</li>
+                <li>Dor central identificada e como foi validada</li>
+                <li>Resumo dos toques de relacionamento já feitos (o que já foi dito)</li>
+                <li>Sinais de compra observados e possíveis objeções esperadas</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+        <div class="connector"></div>
+
+        <div class="card" style="--accent:var(--teal);">
+          <div class="card-head"><span class="card-num">B2</span></div>
+          <h3>Agendamento com a Expert</h3>
+          <p>Andreia organiza a agenda e confirma o horário da reunião de fechamento com a Ana.</p>
+          <div class="tag-row">
+            <span class="tag" style="--accent-soft:var(--teal-soft); --accent-dark:var(--teal);">Andreia</span>
+            <span class="sla">⏱ confirma em até 24h · lembrete 1 dia antes</span>
+          </div>
+        </div>
+        <div class="connector"></div>
+
+        <div class="card" style="--accent:var(--wine);">
+          <div class="card-head"><span class="card-num">B3</span></div>
+          <h3>Reunião de Fechamento</h3>
+          <p>Ana conduz o fechamento com autoridade de expert, com Arthur presente apoiando a condução — reforçando pontos do relacionamento já construído e ajudando a costurar a decisão.</p>
+          <div class="tag-row">
+            <span class="tag" style="--accent-soft:var(--wine-soft); --accent-dark:var(--wine);">Ana</span>
+            <span class="tag" style="--accent-soft:var(--gold-soft); --accent-dark:var(--gold);">Arthur (apoio)</span>
+          </div>
+          <details>
+            <summary>Estrutura da reunião</summary>
+            <div class="detail-body">
+              <ul class="steps">
+                <li>Reforço de autoridade e reconexão com o diagnóstico já feito por Arthur</li>
+                <li>Validação final da dor e do encaixe com a mentoria</li>
+                <li>Oferta apresentada com poder de decisão máximo</li>
+                <li>Arthur apoia ativamente a condução — reforça pontos do relacionamento e ajuda a contornar objeções junto com a Ana</li>
+                <li>Fechamento ou encaminhamento para nutrição</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+
+    <div class="objection">
+      <h4>Se não fechar na primeira reunião</h4>
+      <p style="font-size:13.5px;color:var(--slate);line-height:1.6;margin:0 0 12px;">Vale para as duas rotas — o lead não é descartado, entra num fluxo controlado de reengajamento:</p>
+      <ul class="steps">
+        <li>Até 2 tentativas de reagendamento em até 7 dias, sempre reforçando o valor já apresentado</li>
+        <li>Se ainda não decidir, entra em nutrição de baixa frequência — 1 toque a cada 15 dias (conteúdo, novidade, case)</li>
+        <li>Reengajamento total só quando houver novo gatilho: mudança de momento na empresa, resposta espontânea, ou nova indicação</li>
+      </ul>
+    </div>
+
+    <div class="converge-connector"></div>
+
+    <div class="stage">
+      <div class="final-card">
+        <h3>Onboarding &amp; Entrega</h3>
+        <p>Independente da rota, o cliente fechado segue para o time de entrega da mentoria — encerrando a etapa comercial.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>Agência 413 — Processo Comercial</footer>
+</div>
+</body>
+</html>
