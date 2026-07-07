@@ -514,6 +514,11 @@
       <div class="legend-item"><span class="dot" style="background:var(--teal)"></span><span class="legend-name">Andreia</span><span class="legend-role">&nbsp;— agendamento com a expert</span></div>
       <div class="legend-item"><span class="dot" style="background:var(--wine)"></span><span class="legend-name">Ana</span><span class="legend-role">&nbsp;— expert, fechamento</span></div>
     </div>
+    <div class="altpath" style="margin:8px 0 0;">
+      <span class="altpath-label">Processo já validado</span>
+      <h3>Piloto com [Nome da Cliente Piloto]</h3>
+      <p>Esse fluxo não é teórico — foi testado com <b>[Nome da Cliente Piloto]</b>, incluindo reuniões conduzidas por Arthur ainda antes da assinatura do contrato, já demonstrando a capacidade de qualificação e fechamento na prática. Os próximos leads serão conduzidos seguindo essa mesma lógica.</p>
+    </div>
   </div>
 
   <div class="stream">
@@ -685,21 +690,26 @@
     </div>
 
     <div class="connector"></div>
-    <div class="branch-label">ponto de decisão — qual caminho o lead segue</div>
+    <div class="branch-label">ponto de decisão — regra é seguir com o comercial até o fim</div>
+
+    <div class="note">
+      <b>Regra geral:</b> o comercial (Arthur) conduz sozinho do início ao fim — qualificação, relacionamento e fechamento. O encaminhamento pra Ana é <b>exceção</b>, reservado só pra casos extremos descritos abaixo. Isso não é uma bifurcação 50/50: a maioria dos leads segue direto na Rota A.
+    </div>
 
     <div class="criteria">
       <div class="criteria-col a">
-        <h4><span class="dot" style="background:var(--gold);display:inline-block;"></span>Rota A · Venda Direta</h4>
+        <h4><span class="dot" style="background:var(--gold);display:inline-block;"></span>Rota A · Venda Direta (padrão)</h4>
         <ul>
+          <li>É o caminho padrão — se aplica a praticamente todos os leads</li>
           <li>Lead não tem relacionamento prévio com a Ana</li>
           <li>A dor do lead é bem resolvida pela mentoria no formato padrão</li>
           <li>Arthur já tem repertório suficiente pra conduzir sozinho com segurança</li>
-          <li>Agenda da Ana está cheia no momento</li>
         </ul>
       </div>
       <div class="criteria-col b">
-        <h4><span class="dot" style="background:var(--wine);display:inline-block;"></span>Rota B · Expert Fecha</h4>
+        <h4><span class="dot" style="background:var(--wine);display:inline-block;"></span>Rota B · Expert Fecha (exceção)</h4>
         <ul>
+          <li>Só acontece em casos extremos, nunca por padrão</li>
           <li>Lead já tem algum nível de relacionamento ou referência com a Ana (já a segue, já viu conteúdo dela, foi indicado por ela)</li>
           <li>Arthur identifica que o direcionamento que o lead precisa só a Ana consegue entregar</li>
           <li>A autoridade da Ana é o que destrava a decisão, mais do que preço ou formato</li>
@@ -710,7 +720,7 @@
     <div class="fork">
       <!-- ROTA A -->
       <div class="lane">
-        <div class="lane-title"><span class="n">A</span> Venda Direta</div>
+        <div class="lane-title"><span class="n">A</span> Venda Direta — caminho padrão</div>
 
         <div class="card" style="--accent:var(--gold);">
           <div class="card-head"><span class="card-num">A1</span></div>
@@ -740,6 +750,10 @@
                 <li>Tratamento de objeções (ver caixa de objeções abaixo)</li>
                 <li>Fechamento ou definição clara do próximo passo</li>
               </ul>
+              <div class="detail-block" style="margin-top:14px;">
+                <span class="detail-label">Sobre fechar na hora</span>
+                <p style="font-size:13.5px;color:var(--ink);line-height:1.55;margin:0;">O objetivo é sempre tentar sair da reunião com o Pix feito na hora — mas <b>nunca forçar</b>. Se o lead precisar de mais tempo, respeita-se o ritmo dele: aqui o objetivo é venda por relacionamento, não por pressão.</p>
+              </div>
             </div>
           </details>
         </div>
@@ -748,7 +762,7 @@
         <div class="card" style="--accent:var(--gold);">
           <div class="card-head"><span class="card-num">A3</span></div>
           <h3>Fechamento</h3>
-          <p>Condução da objeção, condições e assinatura — tudo com o próprio Arthur.</p>
+          <p>Condução da objeção, condições e assinatura — tudo com o próprio Arthur. Sempre com o objetivo de fechar com Pix ainda na reunião, sem forçar caso o lead precise de mais tempo.</p>
           <div class="tag-row">
             <span class="tag" style="--accent-soft:var(--gold-soft); --accent-dark:var(--gold);">Arthur</span>
           </div>
@@ -757,7 +771,7 @@
 
       <!-- ROTA B -->
       <div class="lane">
-        <div class="lane-title"><span class="n">B</span> Encaminhamento para Expert</div>
+        <div class="lane-title"><span class="n">B</span> Encaminhamento para Expert — exceção</div>
 
         <div class="card" style="--accent:var(--gold);">
           <div class="card-head"><span class="card-num">B1</span></div>
@@ -809,6 +823,10 @@
                 <li>Arthur apoia ativamente a condução — reforça pontos do relacionamento e ajuda a contornar objeções junto com a Ana</li>
                 <li>Fechamento ou encaminhamento para nutrição</li>
               </ul>
+              <div class="detail-block" style="margin-top:14px;">
+                <span class="detail-label">Sobre fechar na hora</span>
+                <p style="font-size:13.5px;color:var(--ink);line-height:1.55;margin:0;">Igual na Rota A: o objetivo é sair com o Pix feito na reunião, mas sem forçar — a prioridade continua sendo a venda por relacionamento.</p>
+              </div>
             </div>
           </details>
         </div>
@@ -831,6 +849,24 @@
       <div class="final-card">
         <h3>Onboarding &amp; Entrega</h3>
         <p>Independente da rota, o cliente fechado segue para o time de entrega da mentoria — encerrando a etapa comercial.</p>
+      </div>
+    </div>
+
+    <div class="branch-label" style="margin-top:44px;">processo paralelo — não depende de nenhum lead específico</div>
+
+    <div class="altpath" style="border-color:var(--teal);">
+      <span class="altpath-label">Cadência recorrente · Ana ↔ time comercial</span>
+      <h3>Alinhamento entre Expert e Comercial</h3>
+      <p>Pontos de contato periódicos entre a Ana e o time comercial (Arthur e Andreia), fora do fluxo de qualquer lead específico, pra manter tudo sincronizado:</p>
+      <ul class="steps" style="margin-top:14px;">
+        <li>Alinhamento de trajetória — o que está funcionando ou não nas reuniões e nas conversas de relacionamento</li>
+        <li>Alinhamento de produto — mudanças na mentoria, novos formatos, ajustes de posicionamento</li>
+        <li>Repasse de aprendizados dos fechamentos feitos com a Ana (Rota B) para o comercial aplicar melhor sozinho (Rota A)</li>
+      </ul>
+      <div class="tag-row" style="margin-top:14px;">
+        <span class="tag" style="--accent-soft:var(--wine-soft); --accent-dark:var(--wine);">Ana</span>
+        <span class="tag" style="--accent-soft:var(--gold-soft); --accent-dark:var(--gold);">Arthur</span>
+        <span class="tag" style="--accent-soft:var(--teal-soft); --accent-dark:var(--teal);">Andreia</span>
       </div>
     </div>
 
